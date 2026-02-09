@@ -1,0 +1,63 @@
+import json
+
+with open("products.json", 'r', encoding='utf-8')as file:
+    products = json.load(file)
+
+in_stock_products = []
+
+for product in products:
+    if product['in_stock']:
+        in_stock_products.append(product)
+
+print("В наличии: ")
+for product in in_stock_products:
+    print(f'{product['name']} - {product['price']}')
+
+total_price = 0
+for product in in_stock_products:
+    total_price += product['price']
+
+
+print("Общая стоимость товаров в наличии: ", total_price)
+
+m_e = products[0]
+
+for product in products:
+    if product['price'] > m_e['price']:
+        m_e = product
+
+print(f"Самый дорогой товар: {m_e['name']} - {m_e['price']}")
+
+
+
+electronics = []
+for product in products:
+    if product['category'] == "electronics":
+        electronics.append(product['name'])
+
+print("Товары категории electronics: ")
+for name in electronics:
+    print(name)
+
+
+new_product = {
+    "id":7,
+    "name":"iPhone",
+    "price":800000,
+    "category":"electronics",
+    "in_stock":True
+
+}
+
+products.append(new_product)
+
+s_id = 1
+for product in products:
+    if product['id'] == s_id:
+        product['in_stock'] = False
+        product['price'] = product['price'] * 0.5
+        break
+
+with open("updated_products.json", 'w', encoding='utf-8') as file:
+    json.dump(products, file, ensure_ascii=False, indent=4)
+print("Данные сохранены успешно")
